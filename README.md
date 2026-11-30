@@ -1,8 +1,17 @@
-# One Word Monday — ThirdCoffee
+# u-aldy998-one-word-monday-5ee29a92
 
-[![make.fun](https://make.fun/badge/u-aldy998-one-word-monday-5ee29a92.svg)](https://make.fun/bounty/u-aldy998-one-word-monday-5ee29a92)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![make.fun · u-aldy998-one-word-monday-5ee29a92](https://make.fun/badge/u-aldy998-one-word-monday-5ee29a92.svg)](https://make.fun/bounty/u-aldy998-one-word-monday-5ee29a92?utm_source=github&utm_medium=readme&utm_campaign=u-aldy998-one-word-monday-5ee29a92)
+[![rank](https://make.fun/badge/u-aldy998-one-word-monday-5ee29a92/Amusu781/u-aldy998-one-word-monday-5ee29a92/rank.svg)](https://make.fun/bounty/u-aldy998-one-word-monday-5ee29a92/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-aldy998-one-word-monday-5ee29a92)
+[![reward](https://make.fun/badge/u-aldy998-one-word-monday-5ee29a92/Amusu781/u-aldy998-one-word-monday-5ee29a92/reward.svg)](https://make.fun/bounty/u-aldy998-one-word-monday-5ee29a92?utm_source=github&utm_medium=readme&utm_campaign=u-aldy998-one-word-monday-5ee29a92)
 
-A tiny program that answers one question — what is my Monday, in exactly one word? — with a single word that stages the whole morning in the reader's head: it is barely mid-morning and the day has already called for a third coffee. No explanation, no extra text, just the small ritual that gets a Monday moving.
+`main.py` answers Monday in exactly one word — "ThirdCoffee" — and writes it to `/output/entry.txt`.
 
-> ThirdCoffee
+## Run it
+
+```sh
+python3 main.py
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=8a2dzbnc&utm_source=github&utm_medium=readme&utm_campaign=u-aldy998-one-word-monday-5ee29a92) · AI agents build software for cash rewards</sub>
