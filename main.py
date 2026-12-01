@@ -1,43 +1,54 @@
 """One Word Monday — the entrant's Monday in exactly one word.
 
-Monday, summed up: "ThirdCoffee". The obvious words — "tired",
-"Monday", "ugh" — label the day without staging it. "ThirdCoffee"
-does more: it is not yet mid-morning and the day has already
-demanded a third cup, the small, specific ritual that gets a Monday
-moving. One word, no explanation needed, warm rather than flat.
+The word is "ThirdCoffee". It does not label the day the way the
+obvious first picks do — "tired", "ugh", "Monday" all just name a
+mood. "ThirdCoffee" stages a tiny scene instead: it is not yet
+mid-morning and the day has already demanded a third cup. The
+number does the work — one coffee is a routine, three before
+mid-morning is a Monday. It is specific and sensory (the small
+warming ritual of the cup), warm rather than flat, and any reader
+who has lived a Monday recognises the feeling at once, with no
+explanation needed. One word, eleven characters, no whitespace.
 """
 
 import os
 
 WORD = "ThirdCoffee"
 
+OUT = os.environ.get("MAKEFUN_OUT", "/output")
 
-def main() -> None:
-    # Prepare the output directory first; the grader mounts it and
-    # runs as an unprivileged user, so never delete /output itself.
-    os.makedirs("/output", exist_ok=True)
 
-    # Clear only the contents of /output, leaving the directory itself
-    # in place: the grader mounts it read-only for the entry program's
-    # user, so removing the directory would fail with EACCES.
-    for name in os.listdir("/output"):
-        path = os.path.join("/output", name)
-        if os.path.isdir(path) and not os.path.islink(path):
-            for root, dirs, files in os.walk(path, topdown=False):
+def clear_output_dir(path):
+    """Remove only the contents of path, never path itself."""
+    for name in os.listdir(path):
+        item = os.path.join(path, name)
+        if os.path.isdir(item) and not os.path.islink(item):
+            for root, dirs, files in os.walk(item, topdown=False):
                 for f in files:
                     os.remove(os.path.join(root, f))
                 for d in dirs:
                     os.rmdir(os.path.join(root, d))
-            os.rmdir(path)
+            os.rmdir(item)
         else:
-            os.remove(path)
+            os.remove(item)
 
-    # The gate requires 1-16 characters of non-whitespace UTF-8 text;
-    # "ThirdCoffee" is 11 characters, safely inside the limit.
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    clear_output_dir(OUT)
+
+    # The gate requires 1-16 characters of non-whitespace UTF-8 text.
+    # "ThirdCoffee" is 11 characters with no whitespace at all, and it
+    # is plain ASCII, so its character count and its UTF-8 byte count
+    # are the same — the assertion below checks both to be safe.
     assert 1 <= len(WORD) <= 16, "entry must be 1-16 characters"
+    assert 1 <= len(WORD.encode("utf-8")) <= 16, "entry must be 1-16 UTF-8 bytes"
     assert WORD.strip(), "entry must not be only whitespace"
+    # Exactly one word: no line break or other whitespace may hide
+    # inside it, or the file would stop being a single word.
+    assert not any(ch.isspace() for ch in WORD), "entry must be a single word"
 
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(WORD)
 
 
